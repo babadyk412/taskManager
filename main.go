@@ -12,6 +12,7 @@ func main() {
 	r := chi.NewRouter()
 	r.Use(middleware.Logger)
 	r.Get("/tasks", GetTasks)
+	r.Post("/tasks", PostTasks)
 
 	fmt.Println("сервер запущен")
 	http.ListenAndServe(":3000", r)
