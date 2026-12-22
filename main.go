@@ -13,6 +13,9 @@ func main() {
 	r.Use(middleware.Logger)
 	r.Get("/tasks", GetTasks)
 	r.Post("/tasks", PostTasks)
+	r.Delete("/tasks", DeleteTasks)
+	r.Put("/tasks", CompletedTask)
+	r.Get("/tasks", GetOneTask)
 
 	fmt.Println("сервер запущен")
 	http.ListenAndServe(":3000", r)
