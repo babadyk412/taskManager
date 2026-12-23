@@ -27,18 +27,17 @@ func GetTasks(w http.ResponseWriter, r *http.Request) {
 
 func PostTasks(w http.ResponseWriter, r *http.Request) {
 	var newTask Task
+
 	err := json.NewDecoder(r.Body).Decode(&newTask)
 	if err != nil {
 		http.Error(w, "bad json", http.StatusBadRequest)
 		fmt.Println(err)
 		return
 	}
+
+	newTask.Id = len(taskList) + 1
 	if newTask.Title == "" {
 		http.Error(w, "пустой title", http.StatusBadRequest)
-		return
-	}
-	if newTask.Id <= 0 {
-		http.Error(w, "айди меньше нуля", http.StatusBadRequest)
 		return
 	}
 
