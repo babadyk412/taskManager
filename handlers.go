@@ -78,18 +78,26 @@ func CompletedTask(w http.ResponseWriter, r *http.Request) {
 		fmt.Println(err)
 		return
 	}
+	rr := false
 	for i, task := range taskList {
 		if completedTask.Id == task.Id {
 			if task.Completed == false {
 				taskList[i].Completed = true
+				rr = true
+
 				break
 			} else {
 				taskList[i].Completed = false
+				rr = true
 				break
 
 			}
 		}
 
+	}
+	if rr == false {
+		http.Error(w, "айди не найдено", http.StatusBadRequest)
+		fmt.Println(rr)
 	}
 	w.WriteHeader(http.StatusOK)
 }
