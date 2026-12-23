@@ -12,6 +12,7 @@ func main() {
 	r := chi.NewRouter()
 	r.Use(middleware.Logger)
 	r.Get("/tasks", GetTasks)
+	r.Get("/tasks/count", GetTasksCount)
 	r.Post("/tasks", PostTasks)
 	r.Delete("/tasks", DeleteTasks)
 	r.Put("/tasks", CompletedTask)

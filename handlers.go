@@ -24,6 +24,29 @@ func GetTasks(w http.ResponseWriter, r *http.Request) {
 
 	//сдеалть заполненин таска даными
 }
+func GetTasksCount(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Content-Type", "application/json;charset=utf-8")
+	w.WriteHeader(http.StatusOK)
+
+	try := 0
+	fal := 0
+	count := len(taskList)
+	for _, e := range taskList {
+		if e.Completed == true {
+			try = try + 1
+		}
+		if e.Completed == false {
+			fal = fal + 1
+		}
+	}
+
+	_ = json.NewEncoder(w).Encode(count)
+
+	_ = json.NewEncoder(w).Encode(try)
+
+	_ = json.NewEncoder(w).Encode(fal)
+
+}
 
 func PostTasks(w http.ResponseWriter, r *http.Request) {
 	var newTask Task
