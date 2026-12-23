@@ -80,9 +80,15 @@ func CompletedTask(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	for i, task := range taskList {
-		if task.Completed == false {
-			taskList[i].Completed = true
-			break
+		if completedTask.Id == task.Id {
+			if task.Completed == false {
+				taskList[i].Completed = true
+				break
+			} else {
+				taskList[i].Completed = false
+				break
+
+			}
 		}
 
 	}

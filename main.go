@@ -15,8 +15,8 @@ func main() {
 	r.Post("/tasks", PostTasks)
 	r.Delete("/tasks", DeleteTasks)
 	r.Put("/tasks", CompletedTask)
-	r.Get("/tasks", GetOneTask)
+	r.Get("/1tasks", GetOneTask)
 
 	fmt.Println("сервер запущен")
-	http.ListenAndServe(":3000", r)
+	http.ListenAndServe("0.0.0.0:3000", r)
 }
