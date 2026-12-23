@@ -60,6 +60,10 @@ func DeleteTasks(w http.ResponseWriter, r *http.Request) {
 	}
 
 	for i, task := range taskList {
+		if deleteTask.Id != task.Id {
+			http.Error(w, "задачи с таким айди не существует", http.StatusBadRequest)
+			fmt.Println(err)
+		}
 		if task.Id == deleteTask.Id {
 			taskList = append(taskList[:i], taskList[i+1:]...)
 			break
