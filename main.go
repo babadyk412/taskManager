@@ -13,6 +13,7 @@ func main() {
 	r.Use(middleware.Logger)
 	r.Get("/tasks", GetTasks)
 	r.Get("/tasks/count", GetTasksCount)
+	r.Get("/tasks/searchTitle", GetSearchTaskTitle)
 	r.Post("/tasks", PostTasks)
 	r.Delete("/tasks", DeleteTasks)
 	r.Put("/tasks", CompletedTask)

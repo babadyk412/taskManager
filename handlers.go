@@ -50,6 +50,25 @@ func GetTasksCount(w http.ResponseWriter, r *http.Request) {
 
 }
 
+func GetSearchTaskTitle(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Content-Type", "application/json;charset=utf-8")
+	w.WriteHeader(http.StatusOK)
+	var taskSearch Task
+
+	err := json.NewDecoder(r.Body).Decode(&taskSearch)
+	for _, search := range taskList {
+		if search.Title == taskSearch.Title {
+			_ = json.NewEncoder(w).Encode(search)
+		}
+	}
+	if err != nil {
+		http.Error(w, "задачи с таким названием нету", http.StatusBadRequest)
+		fmt.Println(err)
+		return
+	}
+
+}
+
 func PostTasks(w http.ResponseWriter, r *http.Request) {
 	var newTask Task
 
